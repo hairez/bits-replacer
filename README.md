@@ -1,4 +1,4 @@
-# debits
+# bits-replacer
 
 Replace `#include <bits/stdc++.h>` in a C++ file with the minimal set of real
 standard headers the code actually uses. Handy for getting GCC-only competitive
@@ -11,13 +11,13 @@ to headers, and swaps the `bits/stdc++.h` line for the sorted header set.
 ## Usage
 
 ```sh
-./debits.py sol.cpp                 # preview a diff, file untouched (default)
-./debits.py sol.cpp --stdout        # print the transformed file to stdout
-./debits.py sol.cpp --apply         # rewrite in place, writes sol.cpp.bak
-./debits.py sol.cpp --apply --no-backup
-./debits.py sol.cpp --verify        # compile-check the result with -fsyntax-only
-./debits.py sol.cpp --full          # don't minimise: inline all std headers
-./debits.py a.cpp b.cpp c.cpp       # multiple files
+./bits-replacer.py sol.cpp                 # preview a diff, file untouched (default)
+./bits-replacer.py sol.cpp --stdout        # print the transformed file to stdout
+./bits-replacer.py sol.cpp --apply         # rewrite in place, writes sol.cpp.bak
+./bits-replacer.py sol.cpp --apply --no-backup
+./bits-replacer.py sol.cpp --verify        # compile-check the result with -fsyntax-only
+./bits-replacer.py sol.cpp --full          # don't minimise: inline all std headers
+./bits-replacer.py a.cpp b.cpp c.cpp       # multiple files
 ```
 
 ## Notes and limitations

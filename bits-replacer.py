@@ -6,12 +6,12 @@ for known standard-library symbols, maps them to headers, and swaps the
 bits/stdc++.h line for the sorted set of headers actually used.
 
 Usage:
-    debits.py sol.cpp                # preview a diff, file untouched
-    debits.py sol.cpp --stdout       # print the transformed file
-    debits.py sol.cpp --apply        # rewrite in place (.bak backup)
-    debits.py sol.cpp --apply --no-backup
-    debits.py sol.cpp --verify       # compile-check the result (-fsyntax-only)
-    debits.py sol.cpp --full         # don't minimise: inline all std headers
+    bits-replacer.py sol.cpp                # preview a diff, file untouched
+    bits-replacer.py sol.cpp --stdout       # print the transformed file
+    bits-replacer.py sol.cpp --apply        # rewrite in place (.bak backup)
+    bits-replacer.py sol.cpp --apply --no-backup
+    bits-replacer.py sol.cpp --verify       # compile-check the result (-fsyntax-only)
+    bits-replacer.py sol.cpp --full         # don't minimise: inline all std headers
 
 Heuristics are conservative: when a symbol could come from more than one header,
 it includes all candidates. False positives only add an unused header (harmless);
