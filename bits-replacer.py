@@ -287,20 +287,22 @@ def process_file(path: str, args) -> int:
         return 1
 
     if not BITS_RE.search(src):
-        print(f"{path}: no bits/stdc++.h include found, skipping")
+        print(f"{path}: no bits/stdc++.h include found, skipping", file=sys.stderr)
         return 0
 
     new_src, headers, warnings = transform(src, args.full)
 
+    # Status/progress messages go to stderr so stdout carries only the product
+    # (the diff or, under --stdout, the transformed source) and can be redirected.
     label = "all std headers (--full)" if args.full else f"{len(headers)} headers"
-    print(f"{path}: {label}: {' '.join(headers)}")
+    print(f"{path}: {label}: {' '.join(headers)}", file=sys.stderr)
     for w in warnings:
         print(f"  warning: {w}", file=sys.stderr)
 
     if args.verify:
         ok, msg = verify_compiles(new_src, path)
         status = "OK" if ok else "FAILED"
-        print(f"  verify ({status}): {msg}")
+        print(f"  verify ({status}): {msg}", file=sys.stderr)
         if not ok and not args.apply:
             return 2
 
@@ -314,7 +316,7 @@ def process_file(path: str, args) -> int:
         with open(path, "w", encoding="utf-8") as f:
             f.write(new_src)
         backup = "" if args.no_backup else f" (backup at {path}.bak)"
-        print(f"  applied{backup}")
+        print(f"  applied{backup}", file=sys.stderr)
     else:
         diff = difflib.unified_diff(
             src.splitlines(keepends=True), new_src.splitlines(keepends=True),

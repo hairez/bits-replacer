@@ -20,6 +20,69 @@ to headers, and swaps the `bits/stdc++.h` line for the sorted header set.
 ./bits-replacer.py a.cpp b.cpp c.cpp       # multiple files
 ```
 
+## Example
+
+Given `sol.cpp`:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (auto &x : a) cin >> x;
+    sort(a.begin(), a.end());
+    long long total = accumulate(a.begin(), a.end(), 0LL);
+    cout << a.front() << " " << a.back() << " " << total << "\n";
+    cout << fixed << setprecision(2) << sqrt((double)total) << endl;
+}
+```
+
+`./bits-replacer.py sol.cpp` prints the proposed diff and leaves the file untouched:
+
+```diff
+--- sol.cpp
++++ sol.cpp (proposed)
+@@ -1,4 +1,10 @@
+-#include <bits/stdc++.h>
++#include <cmath>
++#include <vector>
++#include <algorithm>
++#include <iterator>
++#include <numeric>
++#include <iostream>
++#include <iomanip>
+ using namespace std;
+```
+
+Pipe a clean, transformed file somewhere else (status messages go to stderr, so
+the redirect stays clean):
+
+```sh
+./bits-replacer.py sol.cpp --stdout > sol.portable.cpp
+```
+
+Or rewrite it in place and confirm it still builds in one step:
+
+```sh
+./bits-replacer.py sol.cpp --apply --verify
+# sol.cpp: 7 headers: cmath vector algorithm iterator numeric iostream iomanip
+#   verify (OK): g++ -fsyntax-only passed
+#   applied (backup at sol.cpp.bak)
+```
+
+When the code relies on something `bits/stdc++.h` does not actually provide, it
+applies what it can and warns about the rest on stderr:
+
+```sh
+$ ./bits-replacer.py pbds_sol.cpp --stdout > /dev/null
+pbds_sol.cpp: 1 headers: iostream
+  warning: __builtin_popcount: __builtin_* are compiler intrinsics (no header)
+  warning: __int128: __int128 is a GCC/Clang type extension (no header, GCC/Clang only)
+```
+
 ## Notes and limitations
 
 - The mapping is conservative: when a symbol could come from more than one
