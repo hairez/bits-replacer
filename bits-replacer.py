@@ -154,21 +154,6 @@ FULL_HEADERS = [
     "utility", "valarray", "vector",
 ]
 
-# A stable, roughly canonical ordering for emitted includes (C then C++ containers
-# then algorithms then I/O), falling back to alphabetical for anything unlisted.
-ORDER = [
-    "cassert", "cctype", "cfloat", "climits", "cmath", "cstdint", "cstdio",
-    "cstdlib", "cstring", "ctime",
-    "array", "bitset", "deque", "forward_list", "list", "map", "queue", "set",
-    "stack", "unordered_map", "unordered_set", "vector",
-    "complex", "valarray",
-    "algorithm", "functional", "iterator", "memory", "numeric", "tuple",
-    "utility", "limits", "type_traits", "initializer_list", "optional", "variant",
-    "random", "chrono", "thread", "regex", "stdexcept",
-    "string", "string_view",
-    "iostream", "iomanip", "sstream", "fstream",
-]
-
 BITS_RE = re.compile(r'^([ \t]*)#\s*include\s*[<"]\s*bits/stdc\+\+\.h\s*[>"].*$',
                      re.MULTILINE)
 IDENT_RE = re.compile(r'[A-Za-z_]\w*')
@@ -241,8 +226,7 @@ def needed_headers(src: str) -> tuple[list[str], list[str]]:
     warnings = [f"{tok}: {GCC_ONLY_HINTS[tok]}" for tok in sorted(tokens)
                 if tok in GCC_ONLY_HINTS]
 
-    order_index = {h: i for i, h in enumerate(ORDER)}
-    headers = sorted(found, key=lambda h: (order_index.get(h, len(ORDER)), h))
+    headers = sorted(found)
     return headers, warnings
 
 

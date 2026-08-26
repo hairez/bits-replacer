@@ -6,7 +6,7 @@ programming code to compile under Clang/MSVC, or just cleaning it up.
 
 It is a heuristic, dependency-free Python script: it strips comments and string
 literals, scans the remaining code for known standard-library symbols, maps those
-to headers, and swaps the `bits/stdc++.h` line for the sorted header set.
+to headers, and swaps the `bits/stdc++.h` line for the alphabetically sorted header set.
 
 ## Usage
 
@@ -47,13 +47,13 @@ int main() {
 +++ sol.cpp (proposed)
 @@ -1,4 +1,10 @@
 -#include <bits/stdc++.h>
-+#include <cmath>
-+#include <vector>
 +#include <algorithm>
++#include <cmath>
++#include <iomanip>
++#include <iostream>
 +#include <iterator>
 +#include <numeric>
-+#include <iostream>
-+#include <iomanip>
++#include <vector>
  using namespace std;
 ```
 
@@ -68,7 +68,7 @@ Or rewrite it in place and confirm it still builds in one step:
 
 ```sh
 ./bits-replacer.py sol.cpp --apply --verify
-# sol.cpp: 7 headers: cmath vector algorithm iterator numeric iostream iomanip
+# sol.cpp: 7 headers: algorithm cmath iomanip iostream iterator numeric vector
 #   verify (OK): g++ -fsyntax-only passed
 #   applied (backup at sol.cpp.bak)
 ```
